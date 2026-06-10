@@ -1,0 +1,131 @@
+Build a fully functional, end-to-end Movie Recommendation System powered by ML/AI.
+
+---
+
+## TECH STACK
+
+**Backend:**
+- Python (Flask or FastAPI)
+- Scikit-learn or Surprise library for ML models
+- Pandas + NumPy for data processing
+- TMDB API (free) for live movie metadata, posters, ratings
+
+**Frontend:**
+- React (or plain HTML/CSS/JS if simpler)
+- Clean, cinematic dark UI — think Netflix aesthetic
+- Responsive, mobile-friendly
+
+**Data:**
+- Use the MovieLens 100K dataset (ml-100k) for training
+- Supplement with live TMDB API calls for posters & descriptions
+
+---
+
+## RECOMMENDATION ENGINES TO BUILD (all three)
+
+### 1. Content-Based Filtering
+- TF-IDF vectorization on movie genres, overview, keywords, cast, director
+- Cosine similarity matrix
+- Input: a movie title → Output: top 10 similar movies
+
+### 2. Collaborative Filtering
+- User-based or Item-based CF using the Surprise library (SVD algorithm)
+- Input: a user ID → Output: top 10 personalized recommendations
+- Show predicted rating score alongside each recommendation
+
+### 3. Hybrid Model
+- Weighted blend of content-based score + collaborative filtering score
+- Input: user ID + a seed movie → Output: top 10 hybrid recommendations
+
+---
+
+## FEATURES
+
+**Core UI:**
+- Search bar with autocomplete for movie titles
+- Movie cards showing: poster (from TMDB), title, year, genre, rating
+- Toggle between the 3 recommendation modes
+- "Why was this recommended?" explainability tooltip on hover
+
+**User System (lightweight):**
+- Let the user pick or enter a User ID (1–943 from MovieLens)
+- Show their watch history / rated movies
+- Allow them to rate a movie (1–5 stars), update the model's recommendations live
+
+**Movie Detail Page:**
+- Click any movie → full detail page
+- Synopsis, cast, genres, average rating, trailer link (from TMDB or YouTube search link)
+- "Movies like this" section (content-based)
+- "Users who liked this also liked" section (collaborative)
+
+---
+
+## BACKEND API ENDPOINTS
+
+- GET  /api/recommend/content?movie=<title>&n=10
+- GET  /api/recommend/collaborative?user_id=<id>&n=10
+- GET  /api/recommend/hybrid?user_id=<id>&movie=<title>&n=10
+- GET  /api/movie/<movie_id>  → full metadata from TMDB
+- POST /api/rate  → { user_id, movie_id, rating }
+- GET  /api/user/<user_id>/history
+
+---
+
+## ML PIPELINE
+
+1. On startup, load and preprocess MovieLens data
+2. Build TF-IDF matrix on movie metadata
+3. Train SVD collaborative model
+4. Cache similarity matrices for fast inference
+5. On new rating submitted → partial refit or flag for retraining
+
+---
+
+## UI DESIGN REQUIREMENTS
+
+- Dark cinematic theme: deep navy/charcoal background, gold/amber accents
+- Horizontal scrollable carousels for each recommendation category
+- Skeleton loading states while fetching recommendations
+- Smooth hover effects on movie cards (scale + glow)
+- Clear section labels: "Because you watched X", "Trending for users like you"
+
+---
+
+## FOLDER STRUCTURE
+
+movie-recommender/
+├── backend/
+│   ├── app.py               # Flask/FastAPI entry point
+│   ├── recommender.py       # All ML logic
+│   ├── tmdb_client.py       # TMDB API wrapper
+│   └── data/                # MovieLens dataset files
+├── frontend/
+│   ├── index.html / App.jsx
+│   ├── components/
+│   │   ├── MovieCard.jsx
+│   │   ├── Carousel.jsx
+│   │   └── MovieDetail.jsx
+│   └── styles/
+└── README.md
+
+---
+
+## SETUP & RUN
+
+- Provide a complete requirements.txt
+- Include .env.example with TMDB_API_KEY placeholder
+- Add a README with setup instructions
+- Everything should run with: pip install -r requirements.txt && python backend/app.py
+
+---
+
+## STRETCH GOALS (implement if time allows)
+
+- [ ] NLP-powered natural language search: "romantic comedies from the 90s"
+- [ ] Mood-based filter: Happy / Thrilling / Emotional / Mind-bending
+- [ ] A/B test panel showing side-by-side results from all 3 models
+- [ ] Simple model performance dashboard (RMSE, precision@K)
+
+---
+
+Start by scaffolding the full project structure, then implement the backend ML logic, then wire up the frontend. At each step, confirm the component works before moving to the next.
